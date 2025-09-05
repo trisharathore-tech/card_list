@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Styled Product Card List with Tailwind CSS</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- React CDN -->
+    <script src="https://unpkg.com/react@17/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@17/umd/react-dom.development.js"></script>
+    <!-- Babel for JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body class="bg-gray-100 p-8">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState } = React;
+
+        // ProductCard Component
+        function ProductCard({ title, price, description, imageUrl, altText }) {
+            return (
+                <div className="max-w-sm bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                    <div className="w-full h-64 overflow-hidden">
+                        <img 
+                            src={imageUrl} 
+                            alt={altText} 
+                            className="w-full h-full object-cover" 
+                        />
+                    </div>
+                    <div className="p-6">
+                        <h3 className="text-xl font-bold text-gray-900 mb-2">{title}</h3>
+                        <p className="text-gray-600 mb-4">{description}</p>
+                        <div className="flex justify-between items-center">
+                            <span className="text-2xl font-bold text-blue-600">${price}</span>
+                            <button className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded transition-colors duration-200">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        // ProductList Component
+        function ProductList() {
+            const products = [
+                {
+                    id: 1,
+                    title: "Wireless Bluetooth Headphones",
+                    price: 99.99,
+                    description: "High-quality noise-canceling wireless headphones with premium sound and long battery life, perfect for music lovers on the go.",
+                    imageUrl: "https://placehold.co/400x300/black/white?text=Wireless+Headphones",
+                    altText: "Stylish black wireless Bluetooth headphones with adjustable headband and cushioned ear cups, displayed on a minimalist background"
+                },
+                {
+                    id: 2,
+                    title: "Smart Fitness Watch",
+                    price: 199.99,
+                    description: "Track your fitness goals with this advanced smartwatch featuring heart rate monitoring, GPS, and workout plans.",
+                    imageUrl: "https://placehold.co/400x300/gray/white?text=Smart+Watch",
+                    altText: "Modern smart fitness watch with circular display showing fitness metrics, heart rate icon, and activity tracking features"
+                },
+                {
+                    id: 3,
+                    title: "Portable Laptop Stand",
+                    price: 29.99,
+                    description: "Ergonomic laptop stand with adjustable height and cooling fans for better airflow and posture.",
+                    imageUrl: "https://placehold.co/400x300/silver/white?text=Laptop+Stand",
+                    altText: "Foldable laptop stand made of aluminum with adjustable height settings, ventilation slots, and non-slip feet"
+                },
+                {
+                    id: 4,
+                    title: "Gaming Mechanical Keyboard",
+                    price: 149.99,
+                    description: "RGB backlit mechanical keyboard with customizable keys and responsive switches for gaming enthusiasts.",
+                    imageUrl: "https://placehold.co/400x300/red/white?text=Gaming+Keyboard",
+                    altText: "RGB illuminated mechanical gaming keyboard with red and black keys, media control knobs, and braided USB cable"
+                }
+            ];
+
+            return (
+                <div className="container mx-auto px-4">
+                    <h2 className="text-3xl font-bold text-center text-gray-800 mb-8">Our Products</h2>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        {products.map(product => (
+                            <ProductCard 
+                                key={product.id}
+                                title={product.title}
+                                price={product.price}
+                                description={product.description}
+                                imageUrl={product.imageUrl}
+                                altText={product.altText}
+                            />
+                        ))}
+                    </div>
+                </div>
+            );
+        }
+
+        // App Component
+        function App() {
+            return (
+                <div>
+                    <header className="bg-blue-600 text-white text-center py-4">
+                        <h1 className="text-2xl font-bold">Product Store</h1>
+                    </header>
+                    <main className="py-8">
+                        <ProductList />
+                    </main>
+                </div>
+            );
+        }
+
+        // Render the App
+        ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+</body>
+</html>
+</content>
+</create_file>
